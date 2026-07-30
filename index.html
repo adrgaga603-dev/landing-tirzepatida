@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tirzepatida — Información, ciencia y acompañamiento | BIOPEPTIDES</title>
+<meta name="description" content="Conoce cómo funciona la Tirzepatida: por qué reduce el apetito, los antojos y el ruido mental de comida. Resuelve tu cuestionario y da el siguiente paso.">
+<meta name="robots" content="noindex">
+<style>
+  @font-face{
+    font-family:'Quicksand';
+    src:url('assets/fonts/Quicksand-Regular.ttf') format('truetype');
+    font-weight:400; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:'Quicksand';
+    src:url('assets/fonts/Quicksand-SemiBold.ttf') format('truetype');
+    font-weight:600; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:'Quicksand';
+    src:url('assets/fonts/Quicksand-Bold.ttf') format('truetype');
+    font-weight:700; font-style:normal; font-display:swap;
+  }
+
+  :root{
+    --verde:#049F83;
+    --verde-oscuro:#007560;
+    --crema:#FBF8EF;
+    --negro:#111111;
+    --blanco:#FFFFFF;
+    --texto:#2b2b28;
+    --radio:18px;
+    --sombra:0 10px 30px rgba(0,60,50,.10);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:Helvetica, Arial, sans-serif;
+    color:var(--texto);
+    background:var(--crema);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.brand,button,.btn{font-family:'Quicksand', Helvetica, Arial, sans-serif;}
+  h1,h2,h3{color:var(--verde-oscuro); margin:0 0 .5em; font-weight:700;}
+  p{margin:0 0 1em;}
+  img{max-width:100%; display:block;}
+  a{color:var(--verde-oscuro);}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 20px;}
+  section{padding:64px 0;}
+  .center{text-align:center;}
+
+  /* Header */
+  header.site{
+    position:sticky; top:0; z-index:50;
+    background:rgba(251,248,239,.92);
+    backdrop-filter:saturate(180%) blur(8px);
+    border-bottom:1px solid rgba(0,0,0,.06);
+  }
+  header.site .wrap{display:flex; align-items:center; justify-content:space-between; padding-top:12px; padding-bottom:12px;}
+  header.site img{height:34px; width:auto;}
+  .header-cta{
+    background:var(--verde); color:#fff; text-decoration:none;
+    padding:10px 18px; border-radius:999px; font-weight:600; font-size:14px;
+    white-space:nowrap;
+  }
+
+  /* Hero */
+  .hero{
+    padding:56px 0 40px;
+    background:linear-gradient(180deg, #ffffff 0%, var(--crema) 100%);
+  }
+  .hero .wrap{display:grid; grid-template-columns:1.1fr .9fr; gap:36px; align-items:center;}
+  .hero h1{font-size:clamp(28px,4.4vw,44px); line-height:1.15;}
+  .hero .accent{color:var(--verde);}
+  .hero p.lead{font-size:18px; color:#4b4b45; max-width:52ch;}
+  .hero-img{
+    background:var(--blanco);
+    border-radius:var(--radio);
+    box-shadow:var(--sombra);
+    padding:20px;
+  }
+  .hero-img img{margin:0 auto;}
+
+  .btn{
+    display:inline-block; text-decoration:none; text-align:center;
+    background:var(--verde); color:#fff; font-weight:700; font-size:17px;
+    padding:16px 30px; border-radius:999px; border:none; cursor:pointer;
+    box-shadow:0 8px 20px rgba(4,159,131,.30);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px); box-shadow:0 10px 24px rgba(4,159,131,.38);}
+  .btn.secondary{
+    background:transparent; color:var(--verde-oscuro);
+    border:2px solid var(--verde); box-shadow:none;
+  }
+  .btn.whatsapp{background:#1DA851;}
+  .btn.whatsapp:hover{box-shadow:0 10px 24px rgba(29,168,81,.4);}
+
+  /* Trust bar */
+  .trust{background:var(--verde-oscuro); color:#fff;}
+  .trust .wrap{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:24px; padding:26px 20px;
+  }
+  .trust .item{text-align:center;}
+  .trust .item strong{display:block; font-family:'Quicksand'; font-size:22px; font-weight:700;}
+  .trust .item span{font-size:13px; opacity:.85;}
+  .trust-note{font-size:11px; text-align:center; opacity:.75; padding-top:6px;}
+
+  /* Pain points */
+  .pains{background:var(--blanco);}
+  .pains h2{text-align:center; max-width:34ch; margin:0 auto .1em;}
+  .pains .subhead{text-align:center; color:#6b6b63; max-width:56ch; margin:0 auto 40px;}
+  .pain-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
+  .pain-card{
+    background:var(--crema); border-radius:var(--radio); padding:26px 20px;
+    border:1px solid rgba(0,0,0,.05);
+  }
+  .pain-card .emoji{font-size:30px;}
+  .pain-card h3{font-size:18px; margin:12px 0 8px;}
+  .pain-card p{font-size:14.5px; color:#5a5a52; margin:0;}
+
+  /* Mecanismo */
+  .mecanismo .wrap{display:grid; grid-template-columns:1fr 1fr; gap:44px; align-items:center;}
+  .semaforos{display:flex; flex-direction:column; gap:14px; margin-top:20px;}
+  .semaforo{
+    background:var(--blanco); border-radius:14px; padding:16px 18px;
+    display:flex; gap:14px; align-items:flex-start; box-shadow:var(--sombra);
+  }
+  .semaforo .dot{
+    min-width:14px; height:14px; border-radius:50%; margin-top:6px;
+  }
+  .dot.rojo{background:#e0524a;}
+  .dot.verde{background:var(--verde);}
+  .semaforo strong{display:block; color:var(--verde-oscuro); font-family:'Quicksand'; font-size:15.5px;}
+  .semaforo p{margin:2px 0 0; font-size:14.5px; color:#5a5a52;}
+
+  /* Food noise spotlight */
+  .foodnoise{
+    background:var(--verde-oscuro); color:#fff;
+  }
+  .foodnoise .wrap{max-width:760px; text-align:center;}
+  .foodnoise h2{color:#fff;}
+  .foodnoise blockquote{
+    font-family:'Quicksand'; font-weight:600; font-size:clamp(20px,3vw,28px);
+    line-height:1.4; margin:26px 0; font-style:normal;
+  }
+  .foodnoise p.small{font-size:15px; opacity:.9; max-width:60ch; margin:0 auto;}
+
+  /* Beneficios */
+  .beneficios{background:var(--blanco);}
+  .beneficios h2{text-align:center;}
+  .ben-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:30px;
+  }
+  .ben-item{
+    display:flex; gap:12px; align-items:flex-start; background:var(--crema);
+    border-radius:14px; padding:18px;
+  }
+  .ben-item .check{
+    min-width:26px; height:26px; border-radius:50%; background:var(--verde);
+    color:#fff; display:flex; align-items:center; justify-content:center;
+    font-size:14px; font-weight:700;
+  }
+  .ben-item p{margin:0; font-size:14.5px; color:#3d3d38;}
+  .ben-item strong{display:block; color:var(--verde-oscuro); font-family:'Quicksand'; font-size:15px; margin-bottom:2px;}
+
+  /* Seguridad */
+  .seguridad{background:var(--crema);}
+  .seg-grid{display:grid; grid-template-columns:1fr 1fr; gap:24px;}
+  .seg-card{background:#fff; border-radius:var(--radio); padding:26px; box-shadow:var(--sombra);}
+  .seg-card h3{font-size:18px;}
+  .seg-card ul{margin:0; padding-left:20px; font-size:14.5px; color:#4b4b45;}
+  .seg-card li{margin-bottom:8px;}
+
+  /* FAQ */
+  .faq{background:#fff;}
+  .faq h2{text-align:center; margin-bottom:30px;}
+  .faq-item{border-bottom:1px solid rgba(0,0,0,.08);}
+  .faq-item summary{
+    cursor:pointer; padding:18px 6px; font-family:'Quicksand'; font-weight:600;
+    color:var(--verde-oscuro); font-size:16px; list-style:none; position:relative;
+    padding-right:30px;
+  }
+  .faq-item summary::-webkit-details-marker{display:none;}
+  .faq-item summary::after{
+    content:'+'; position:absolute; right:6px; top:16px; font-size:22px; color:var(--verde);
+    transition:transform .2s ease;
+  }
+  .faq-item[open] summary::after{transform:rotate(45deg);}
+  .faq-item p{padding:0 6px 18px; font-size:14.5px; color:#4b4b45; margin:0; white-space:pre-line;}
+
+  /* Formulario */
+  .formulario{background:var(--verde); color:#fff;}
+  .formulario .wrap{max-width:760px; text-align:center;}
+  .formulario h2{color:#fff;}
+  .formulario p.lead{color:rgba(255,255,255,.92); max-width:56ch; margin:0 auto 30px;}
+  .form-card{
+    background:#fff; border-radius:var(--radio); padding:14px; box-shadow:var(--sombra);
+  }
+  .form-card iframe{
+    width:100%; height:900px; border:none; border-radius:12px; background:#fafafa;
+  }
+  .whatsapp-followup{
+    margin-top:30px; background:rgba(255,255,255,.12); border:1px dashed rgba(255,255,255,.5);
+    border-radius:16px; padding:22px;
+  }
+  .whatsapp-followup p{color:#fff; margin-bottom:14px; font-size:15px;}
+
+  .dev-note{
+    background:#fff3cd; border:1px dashed #c9a227; color:#6b5100;
+    border-radius:10px; padding:10px 14px; font-size:12.5px; margin-top:14px;
+  }
+
+  /* Footer */
+  footer{background:var(--negro); color:#cfcfc9; font-size:12.5px;}
+  footer .wrap{padding:36px 20px 50px;}
+  footer img{height:26px; margin-bottom:14px; filter:brightness(0) invert(1); opacity:.9;}
+  footer p{max-width:80ch; color:#a9a9a2;}
+  footer .legal{border-top:1px solid rgba(255,255,255,.1); margin-top:20px; padding-top:16px; color:#7d7d77;}
+
+  @media (max-width:860px){
+    .hero .wrap{grid-template-columns:1fr;}
+    .hero-img{order:-1;}
+    .trust .wrap{grid-template-columns:1fr; gap:14px; padding:22px 20px;}
+    .pain-grid{grid-template-columns:1fr 1fr;}
+    .mecanismo .wrap{grid-template-columns:1fr;}
+    .ben-grid{grid-template-columns:1fr;}
+    .seg-grid{grid-template-columns:1fr;}
+    section{padding:44px 0;}
+    .form-card iframe{height:1000px;}
+  }
+  @media (max-width:520px){
+    .pain-grid{grid-template-columns:1fr;}
+    .header-cta{padding:8px 14px; font-size:13px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <img src="assets/logo-wordmark.png" alt="BIOPEPTIDES">
+    <a class="header-cta" href="#formulario">Quiero información</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>El hambre que no puedes controlar <span class="accent">tiene una explicación biológica</span> — no es falta de voluntad</h1>
+      <p class="lead">Conoce la Tirzepatida: cómo actúa sobre el apetito, los antojos y ese "ruido mental de comida" que no te deja en paz, y resuelve tus dudas antes de dar el siguiente paso.</p>
+      <a class="btn" href="#formulario">Quiero que me expliquen cómo funciona</a>
+    </div>
+    <div class="hero-img">
+      <img src="assets/TIRZE-nobg.png" alt="Tirzepatida — pluma de aplicación semanal">
+    </div>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="wrap">
+    <div class="item"><strong>2022 / 2023</strong><span>Aprobada por la FDA para diabetes tipo 2 y obesidad</span></div>
+    <div class="item"><strong>+17,000</strong><span>pacientes en los estudios clínicos SURMOUNT / SURPASS</span></div>
+    <div class="item"><strong>Hasta 22.5%*</strong><span>de reducción de peso corporal a 72 semanas</span></div>
+  </div>
+  <p class="trust-note">*Resultado promedio reportado en el estudio clínico SURMOUNT-1, dosis de 15mg. Los resultados varían por persona y requieren valoración y seguimiento médico.</p>
+</div>
+
+<section class="pains">
+  <div class="wrap">
+    <h2>¿Te identificas con alguno de estos puntos?</h2>
+    <p class="subhead">Estas son las señales más comunes que reportan las personas antes de informarse sobre Tirzepatida.</p>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="emoji">🍽️</div>
+        <h3>Apetito que no cede</h3>
+        <p>Comes y a los pocos minutos ya estás pensando en la próxima comida, sin importar cuánto hayas servido.</p>
+      </div>
+      <div class="pain-card">
+        <div class="emoji">⏳</div>
+        <h3>Saciedad que no dura</h3>
+        <p>Sientes hambre real muy poco tiempo después de haber comido, como si la señal de "ya estoy lleno" no llegara.</p>
+      </div>
+      <div class="pain-card">
+        <div class="emoji">🌙</div>
+        <h3>Antojos que ganan la pelea</h3>
+        <p>Esa voz que pide algo dulce en la noche o comida chatarra cuando hay estrés, aunque sepas que no tienes hambre real.</p>
+      </div>
+      <div class="pain-card">
+        <div class="emoji">💭</div>
+        <h3>Ruido mental de comida</h3>
+        <p>Piensas en comida durante todo el día — qué vas a comer después, qué vas a picar — de forma constante e involuntaria.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mecanismo">
+  <div class="wrap">
+    <div>
+      <h2>¿Qué es la Tirzepatida y cómo funciona?</h2>
+      <p>Es un medicamento inyectable semanal que el cuerpo reconoce como si fueran dos hormonas naturales trabajando al mismo tiempo: el <strong>GLP-1</strong> y el <strong>GIP</strong>. Ambas le dicen a tu cuerpo que ya comiste suficiente y que es momento de usar la energía guardada.</p>
+      <p>Imagina que tu apetito y tu metabolismo están controlados por un panel de señales de tráfico dentro de tu cuerpo — la Tirzepatida activa las dos al mismo tiempo, algo que ningún tratamiento anterior lograba con esta potencia.</p>
+    </div>
+    <div class="semaforos">
+      <div class="semaforo">
+        <span class="dot rojo"></span>
+        <div><strong>GLP-1 — el semáforo de la saciedad</strong><p>Le dice a tu cerebro "ya hay suficiente" y hace más lento el vaciado del estómago, para que la sensación de estar satisfecho dure más tiempo.</p></div>
+      </div>
+      <div class="semaforo">
+        <span class="dot verde"></span>
+        <div><strong>GIP — el carril del metabolismo</strong><p>Hace que tu cuerpo use la insulina de forma más eficiente cuando comes, evitando que el azúcar se acumule y ayudando a usar la grasa como energía.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="foodnoise">
+  <div class="wrap">
+    <h2>El "ruido mental de comida"</h2>
+    <blockquote>"Por primera vez en años, no pienso en comida todo el día. Es increíblemente liberador."</blockquote>
+    <p class="small">Así describen muchos pacientes uno de los efectos que más los sorprende. No es falta de voluntad ni gula: es una señal biológica constante entre tu estómago, tu intestino y tu cerebro. Al actuar sobre los receptores de GLP-1, la Tirzepatida puede apagar ese ruido — y muchas personas descubren que comían por estrés o aburrimiento, no por hambre real.</p>
+  </div>
+</section>
+
+<section class="beneficios">
+  <div class="wrap">
+    <h2>Lo que reportan los estudios clínicos</h2>
+    <div class="ben-grid">
+      <div class="ben-item"><span class="check">✓</span><p><strong>Menos hambre</strong>Reducción real de la señal de apetito a nivel del hipotálamo, no solo "aguantarse".</p></div>
+      <div class="ben-item"><span class="check">✓</span><p><strong>Menos antojos</strong>Modulación del sistema de recompensa que hace menos irresistibles los ultraprocesados.</p></div>
+      <div class="ben-item"><span class="check">✓</span><p><strong>Mejor control de azúcar</strong>Reducción de hasta 2.4 puntos en hemoglobina glucosilada (HbA1c).</p></div>
+      <div class="ben-item"><span class="check">✓</span><p><strong>Pérdida de peso sostenida</strong>Resultados dosis-dependientes documentados en más de 40-72 semanas de tratamiento.</p></div>
+      <div class="ben-item"><span class="check">✓</span><p><strong>Mejora en presión arterial</strong>Reducciones promedio de 6-8 mmHg en presión sistólica reportadas en los estudios SURMOUNT.</p></div>
+      <div class="ben-item"><span class="check">✓</span><p><strong>Mejora en perfil lipídico</strong>Reducción de triglicéridos de hasta 24% y mejora del colesterol HDL.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="seguridad">
+  <div class="wrap">
+    <h2 class="center">Antes de decidir, esto también debes saberlo</h2>
+    <div class="seg-grid">
+      <div class="seg-card">
+        <h3>Efectos secundarios más comunes</h3>
+        <ul>
+          <li>Náuseas leves, sobre todo en las primeras 2-4 semanas de cada nueva dosis</li>
+          <li>Fatiga leve o cambios digestivos (diarrea o estreñimiento)</li>
+          <li>Reflujo o acidez ocasional</li>
+        </ul>
+        <p style="margin-top:10px; font-size:13.5px; color:#7a7a72;">La mayoría son leves, temporales y manejables. En los estudios clínicos, menos del 5% de los participantes suspendió el tratamiento por efectos secundarios.</p>
+      </div>
+      <div class="seg-card">
+        <h3>No es para todos</h3>
+        <ul>
+          <li>Requiere valoración médica y receta antes de iniciar</li>
+          <li>Contraindicada en antecedente personal o familiar de cáncer medular de tiroides o síndrome MEN 2</li>
+          <li>No se recomienda durante el embarazo o lactancia</li>
+        </ul>
+        <p style="margin-top:10px; font-size:13.5px; color:#7a7a72;">Esta página es informativa y no sustituye una consulta médica. El tratamiento se define junto con un profesional de la salud.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <h2>Preguntas frecuentes</h2>
+
+    <details class="faq-item" open>
+      <summary>¿Qué es la Tirzepatida y por qué todos hablan de ella?</summary>
+      <p>Es un medicamento inyectable semanal que amplifica las señales naturales de saciedad de tu cuerpo (GLP-1 y GIP). El resultado reportado en estudios: menos hambre, menos antojos, mejor control de azúcar en sangre y pérdida de peso significativa y sostenida. Los estudios SURMOUNT-1 y SURMOUNT-2 documentaron pérdidas de hasta 22.5% del peso corporal en pacientes sin diabetes.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>¿Tiene efectos secundarios? ¿Cómo los manejo si aparecen?</summary>
+      <p>Los más comunes son náuseas, fatiga leve, diarrea o estreñimiento — generalmente en las primeras 2-4 semanas de cada nueva dosis. Comer porciones pequeñas, evitar comidas grasosas y mantenerte hidratado ayuda mucho. Si presentas dolor abdominal severo, vómito persistente o ritmo cardiaco acelerado inusual, contacta a tu médico.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>¿Qué debo comer mientras uso Tirzepatida?</summary>
+      <p>Como el apetito baja mucho, es clave priorizar proteína (mínimo 1.2 g por kg de peso al día: pollo, huevo, pescado, leguminosas) para preservar músculo, vegetales sin restricción, carbohidratos complejos con inteligencia (camote, avena, arroz integral) y grasas buenas (aguacate, aceite de oliva). Se recomienda evitar ultraprocesados y dividir la comida en 3-4 tomas pequeñas.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>¿Debo hacer ejercicio? ¿Se pierde músculo?</summary>
+      <p>El ejercicio no es obligatorio para que funcione, pero combinarlo con entrenamiento de fuerza 2-3 veces por semana ayuda a preservar masa muscular mientras baja la grasa. La pérdida de músculo es prevenible con suficiente proteína + entrenamiento de fuerza — y suele ser menor que con dietas convencionales.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>¿Cuánto tiempo debo usarla?</summary>
+      <p>Depende de tu meta y tu salud. Los mejores resultados se mantienen con uso sostenido mientras se construyen nuevos hábitos (12-24 meses o más en pacientes de pérdida de peso). El tiempo de tratamiento y una eventual etapa de reducción gradual ("destete") siempre los define tu médico — no se recomienda suspenderla de forma abrupta y por cuenta propia.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>¿Es segura a largo plazo? ¿Hay riesgo de cáncer de tiroides?</summary>
+      <p>La advertencia en la caja viene de estudios en ratas, que tienen una densidad de receptores GLP-1 en la tiroides muy distinta a la de humanos. En estudios con más de 17,000 pacientes no se ha demostrado aumento del riesgo de cáncer de tiroides en humanos. Está contraindicada solo en personas con antecedente personal o familiar de carcinoma medular de tiroides o síndrome MEN 2 — por eso la valoración médica previa es indispensable.</p>
+    </details>
+
+  </div>
+</section>
+
+<section class="formulario" id="formulario">
+  <div class="wrap">
+    <h2>Da el siguiente paso</h2>
+    <p class="lead">Completa este formulario breve con tu información y tu situación actual. Con eso puedo darte una orientación más precisa y, si aplica, acompañarte con precio y disponibilidad por WhatsApp.</p>
+
+    <div class="form-card">
+      <!--
+        TODO: reemplazar el src de este iframe por la URL de embed real de tu Google Form.
+        En Google Forms: Enviar → pestaña "<>" (insertar HTML) → copiar el src del iframe que te da Google.
+      -->
+      <iframe src="https://docs.google.com/forms/d/e/REEMPLAZAR_CON_TU_FORM_ID/viewform?embedded=true" title="Formulario de información Tirzepatida">Cargando formulario…</iframe>
+      <p class="dev-note">⚠️ Nota para el administrador: reemplaza la URL del iframe de arriba con el link real de tu Google Form (opción "Insertar HTML" al compartir el formulario) antes de publicar esta página.</p>
+    </div>
+
+    <div class="whatsapp-followup">
+      <p>¿Ya llenaste el formulario? Escríbeme directo por WhatsApp para resolver tus dudas y darte precio.</p>
+      <!-- TODO: reemplazar 521XXXXXXXXXX con tu número real en formato lada país + número, sin espacios ni signos. -->
+      <a class="btn whatsapp" href="https://wa.me/521XXXXXXXXXX?text=Hola%2C%20ya%20llen%C3%A9%20el%20formulario%20de%20informaci%C3%B3n%20sobre%20Tirzepatida%20y%20quiero%20saber%20el%20precio." target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo-wordmark.png" alt="BIOPEPTIDES">
+    <p>Esta página tiene fines informativos y educativos. No constituye una consulta médica ni receta. La Tirzepatida es un medicamento que requiere valoración, prescripción y seguimiento por un profesional de la salud. Los resultados individuales varían y dependen de cada caso clínico. Si tienes alguna condición de salud preexistente, consúltalo con tu médico antes de iniciar cualquier tratamiento.</p>
+    <p class="legal">© 2026 BIOPEPTIDES. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+</body>
+</html>
